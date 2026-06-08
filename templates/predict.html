@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center mb-4">🧪 ARMD Detection</h2>
+
+<div class="center-wrapper">
+
+<div class="card">
+
+<form method="POST" action="/predict" enctype="multipart/form-data">
+
+    <!-- MODE -->
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Select Diagnosis Mode</label>
+        <select class="form-select" name="mode" required>
+            <option value="">-- Choose --</option>
+            <option value="fundus">Fundus Only</option>
+            <option value="oct">OCT Only</option>
+            <option value="fusion">Fundus + OCT (Recommended)</option>
+        </select>
+    </div>
+
+    <!-- FUNDUS -->
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Fundus Image</label>
+        <input class="form-control" type="file" name="fundus_image">
+    </div>
+
+    <!-- OCT -->
+    <div class="mb-3">
+        <label class="form-label fw-semibold">OCT Image</label>
+        <input class="form-control" type="file" name="oct_image">
+    </div>
+
+    <!-- BUTTON -->
+    <button type="submit" class="btn btn-primary w-100">
+        🚀 Start Diagnosis
+    </button>
+
+</form>
+
+</div>
+</div>
+
+{% if prediction %}
+<div class="card-wide mt-4">
+
+    <h3 class="mb-3">Prediction Result</h3>
+
+    {% if prediction == "ARMD" %}
+        <p class="text-danger fw-bold fs-4">🔴 ARMD Detected</p>
+        <p class="text-muted">
+            High likelihood of Age-related Macular Degeneration.
+            Immediate medical consultation is recommended.
+        </p>
+    {% else %}
+        <p class="text-success fw-bold fs-4">🟢 Healthy Retina</p>
+        <p class="text-muted">
+            No significant signs of ARMD detected.
+        </p>
+    {% endif %}
+
+    <p><b>Confidence:</b> {{ probability }}</p>
+
+
+    <div class="images mt-3">
+
+        {% if fundus_image %}
+        <div>
+            <p><b>Fundus</b></p>
+            <img src="{{ url_for('static', filename='uploads/' + fundus_image) }}">
+        </div>
+        {% endif %}
+
+        {% if oct_image %}
+        <div>
+            <p><b>OCT</b></p>
+            <img src="{{ url_for('static', filename='uploads/' + oct_image) }}">
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endif %}
+
+{% endblock %}

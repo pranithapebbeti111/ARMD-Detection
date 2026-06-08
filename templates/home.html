@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="text-center mb-5">
+    <h1 class="fw-bold">Multimodal ARMD Detection System</h1>
+    <p class="lead">
+        Feature Fusion-Based ARMD Classification Using  OCT and Fundus Images
+    </p>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>🧬 About ARMD</h4>
+        <p>
+            Age-related Macular Degeneration (ARMD) is a progressive retinal disease
+            that affects the central vision and is a leading cause of blindness
+            among older adults.
+        </p>
+
+        <p>
+            Early detection is critical to prevent severe vision loss. However,
+            diagnosis often requires expert analysis of multiple imaging modalities.
+        </p>
+    </div>
+
+    <div class="col-md-6">
+        <h4>🤖 Our Approach</h4>
+        <ul>
+            <li>Fundus imaging for surface retinal analysis</li>
+            <li>OCT imaging for layer-wise retinal structure</li>
+            <li>Deep learning using MobileNetV2 & ResNet18</li>
+            <li>Feature-fusion based multimodal fusion</li>
+        </ul>
+    </div>
+</div>
+
+<div class="card-wide mt-4">
+    <h4>🚀 Key Features</h4>
+    <ul>
+        <li>✔ The proposed multimodal strategy surpasses conventional single-modality approaches and traditional machine learning techniques. </li>
+        <li>✔ A dual-input convolutional neural network is employed to extract complementary structural and surface features from both modalities.</li>
+        <li>✔ Feature fusion enhances classification performance and enables accurate differentiation between Healthy and ARMD.</li>
+    </ul>
+</div>
+<div class="card-wide mt-4">
+    <h3>How to Use</h3>
+    <ol>
+        <li>Select prediction mode</li>
+        <li>Upload required image(s)</li>
+        <li>Click Diagnose</li>
+        <li>View medical result</li>
+    </ol>
+</div>
+<div class="text-center mt-4">
+    <a href="/predict" class="btn btn-primary btn-lg">Start Diagnosis</a>
+</div>
+
+{% endblock %}
