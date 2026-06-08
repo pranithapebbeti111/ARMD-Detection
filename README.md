@@ -128,7 +128,11 @@ http://127.0.0.1:5000
 
 The trained model files are not included in this repository because they exceed GitHub's file size limit.
 
-Download the model files from the provided link and place them inside the `models/` directory before running the application.
+Download the model files from the provided links
+
+MobileNetV2(ARMD Detection using fundus images) - https://drive.google.com/file/d/133GB92-K8324_cmx2y0nK37PZeQWgtuF/view?usp=drive_link
+ResNet18(ARMD Detection using OCT images) - https://drive.google.com/file/d/1C5J2k_gYhwpotewy0G16gxPJS3fGatMM/view?usp=drive_link
+Fusion Model(ARMD Detection using fundus and OCT images) - https://drive.google.com/file/d/12TpPxF-7hFHFN-b6NrxRc4B5dQtajrWt/view?usp=drive_link
 
 ---
 
