@@ -161,4 +161,6 @@ Key advantages:
 
 ## Author
 
-Computer Vision and Deep Learning Project for Automated ARMD Detection using OCT and Fundus Images.
+Pebbeti Pranitha
+Rubiya Mahreen
+N.Charishma
