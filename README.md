@@ -1,4 +1,4 @@
-# Automated ARMD Detection Using OCT and Fundus Images
+# Feature Fusion-Based ARMD Classification Using Paired OCT and Fundus Images
 
 ## Overview
 
